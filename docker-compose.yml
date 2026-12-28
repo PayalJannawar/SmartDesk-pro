@@ -1,0 +1,14 @@
+# PostgreSQL container (optional if you installed PostgreSQL locally):  docker compose up -d
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: smartdesk
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - smartdesk-data:/var/lib/postgresql/data
+volumes:
+  smartdesk-data:
